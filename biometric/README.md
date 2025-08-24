@@ -1,4 +1,6 @@
-# StatusDial Biometric (Kotlin Multiplatform)
+# Biometric (Kotlin Multiplatform)
+
+Note: This module README is a brief reference. For full installation, usage, and contribution guidelines, see the repository root README.md.
 
 A production‑ready Kotlin Multiplatform (KMP) library offering a unified biometric authentication and crypto workflow on Android and iOS. It abstracts platform differences into a clean, coroutine‑friendly API and ships with a secure vault for storing encrypted payloads.
 
@@ -32,17 +34,17 @@ A production‑ready Kotlin Multiplatform (KMP) library offering a unified biome
 
 
 ## Overview
-StatusDial Biometric hides the complexities of LocalAuthentication (iOS) and AndroidX Biometric (Android) and exposes a common surface for:
+This library hides the complexities of LocalAuthentication (iOS) and AndroidX Biometric (Android) and exposes a common surface for:
 - Authenticating the user with biometrics (and optionally device credential)
 - Encrypting/decrypting data with a key protected by biometric factors
 - Persisting encrypted payloads in a small secure vault abstraction
 
-Entry point: `app.statusdial.biometeric.BiometricManager`.
+Entry point: `app.biometric.authenticate.BiometricManager`.
 
 
 ## Requirements
 - Kotlin Multiplatform: Kotlin 1.9+ (per project setup)
-- Android: minSdk 29 (per `gradle/libs.versions.toml`), AndroidX Biometric
+- Android: minSdk 24 (per `gradle/libs.versions.toml`), AndroidX Biometric
 - iOS: iOS 13+ recommended (simulators and devices supported via `iosX64`, `iosArm64`, `iosSimulatorArm64` targets)
 
 
@@ -189,13 +191,13 @@ Models
 ### Android
 - Internals use AndroidX Biometric with a translucent, internal `BiometricHostActivity` to host prompts and crypto sessions.
 - The module contributes `android.permission.USE_BIOMETRIC` and the internal Activity in its AndroidManifest.
-- Initialization required: register the application context once, e.g. in `Application.onCreate()`:
+- Initialization required: registerBiometricContext the application context once, e.g. in `Application.onCreate()`:
 
 ```kotlin
 class App : Application() {
     override fun onCreate() {
         super.onCreate()
-        AndroidContextProvider.register(this)
+        registerBiometricContext()
     }
 }
 ```
@@ -277,7 +279,7 @@ class FakeBiometricFacade : BiometricLike {
 
 
 ## Troubleshooting
-- Android: crash/IllegalState → ensure `AndroidContextProvider.register(this)` was called in `Application.onCreate()`.
+- Android: crash/IllegalState → ensure `AndroidContextProvider.registerBiometricContext(this)` was called in `Application.onCreate()`.
 - Prompt not showing → verify app is foreground; Do not trigger from background service.
 - Decrypt fails after reinstall → expected by design; re‑encrypt and store again.
 - No data for alias → `decryptFromVault` returns Failed with a message like "No encrypted data found for alias: <alias>".

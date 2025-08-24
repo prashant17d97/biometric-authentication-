@@ -5,7 +5,7 @@
 
     <application>
         <activity
-            android:name="app.statusdial.biometeric.BiometricHostActivity"
+            android:name="app.biometric.authenticate.BiometricHostActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:finishOnTaskLaunch="true"
