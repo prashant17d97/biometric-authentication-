@@ -16,13 +16,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
-fun App(
-    viewModel: AppViewModel = viewModel()
-) {
+fun App() {
+    val viewModel: AppViewModel by lazy {
+        AppViewModel()
+    }
     val state by viewModel.state.collectAsState()
     val scrollState = rememberScrollState()
     MaterialTheme {

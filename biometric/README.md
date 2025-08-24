@@ -43,7 +43,7 @@ Entry point: `app.biometric.authenticate.BiometricManager`.
 
 
 ## Requirements
-- Kotlin Multiplatform: Kotlin 1.9+ (per project setup)
+- Kotlin Multiplatform: Kotlin 2.2.10 (per project setup)
 - Android: minSdk 24 (per `gradle/libs.versions.toml`), AndroidX Biometric
 - iOS: iOS 13+ recommended (simulators and devices supported via `iosX64`, `iosArm64`, `iosSimulatorArm64` targets)
 
@@ -279,7 +279,7 @@ class FakeBiometricFacade : BiometricLike {
 
 
 ## Troubleshooting
-- Android: crash/IllegalState → ensure `AndroidContextProvider.registerBiometricContext(this)` was called in `Application.onCreate()`.
+- Android: crash/IllegalState → ensure `registerBiometricContext()` is called in `Application.onCreate()` (import `ContextProvider.registerBiometricContext`).
 - Prompt not showing → verify app is foreground; Do not trigger from background service.
 - Decrypt fails after reinstall → expected by design; re‑encrypt and store again.
 - No data for alias → `decryptFromVault` returns Failed with a message like "No encrypted data found for alias: <alias>".
@@ -311,4 +311,4 @@ class FakeBiometricFacade : BiometricLike {
 
 
 ## License
-This module is maintained as part of the StatusDial project. See the repository root for license information.
+See the repository root README.md for license information and usage terms.

@@ -22,6 +22,7 @@ Installation
 Monorepo usage (this repo)
 Add the biometric module as a dependency in your shared module or app:
 
+```kotlin
 kotlin {
     sourceSets {
         val commonMain by getting {
@@ -31,17 +32,21 @@ kotlin {
         }
     }
 }
+```
 
 Maven Central (planned)
 When published, you will be able to depend on it via:
+```kotlin
 // implementation("group:artifact:version")  // Coming soon
+```
 
 
 Android initialization
 Register the application context once (typically in your Application.onCreate):
 
+```kotlin
 // In your Application class
-import app.biometric.authenticate.utils.ContextProvider.registerBiometricContext
+// import app.biometric.authenticate.utils.ContextProvider.registerBiometricContext
 
 class MyApp : Application() {
     override fun onCreate() {
@@ -49,12 +54,14 @@ class MyApp : Application() {
         registerBiometricContext()
     }
 }
+```
 
 Then declare your Application class in AndroidManifest.xml:
+```xml
 <application
-    android:name=".MyApp"
-    ...>
+    android:name=".MyApp">
 </application>
+```
 
 Note: The demo app includes a ready-made BioAuthApplication that does this.
 
@@ -66,8 +73,9 @@ No special initialization is required on iOS.
 Quick start
 Obtain the manager and optionally customize the prompt:
 
-import app.biometric.authenticate.BiometricManager
-import app.biometric.authenticate.domain.models.BiometricResult
+```kotlin
+// import app.biometric.authenticate.BiometricManager
+// import app.biometric.authenticate.domain.models.BiometricResult
 
 val biometric = BiometricManager.getInstance()
 
@@ -80,19 +88,25 @@ biometric.updatePromptConfig {
         allowDeviceCredential = true
     )
 }
+```
 
 Check capability
+```kotlin
 val capability = biometric.capability()
 // capability.available, capability.enrolled, capability.type
+```
 
 Authenticate
+```kotlin
 when (val result = biometric.auth()) {
     is BiometricResult.Success -> { /* proceed */ }
     is BiometricResult.Failed -> { /* show result.reason */ }
     BiometricResult.Canceled -> { /* user canceled */ }
 }
+```
 
 Encrypt/Decrypt (manual storage)
+```kotlin
 val toEncrypt = "secret".encodeToByteArray()
 val enc = biometric.encrypt("demo_alias", toEncrypt)
 if (enc is BiometricResult.Success) {
@@ -100,19 +114,26 @@ if (enc is BiometricResult.Success) {
     // store encrypted.cipherText + encrypted.iv somewhere safe
     val dec = biometric.decrypt("demo_alias", encrypted)
 }
+```
 
 Secure Vault (recommended)
+```kotlin
 // Encrypt and store
 val writeRes = biometric.encryptWithSecureVault("token_alias", "sensitive-token".encodeToByteArray())
+```
 
+```kotlin
 // Read and decrypt later
 val readRes = biometric.decryptFromVault("token_alias")
 readRes.onSuccess { data ->
     val token = data.decodeToString()
 }
+```
 
 Delete key/data
+```kotlin
 biometric.delete("token_alias")
+```
 
 
 Error model
