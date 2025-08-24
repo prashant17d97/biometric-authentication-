@@ -167,6 +167,8 @@ Architecture overview (library)
 
 The demo app follows Clean Architecture boundaries and MVI.
 
+Architecture Diagram
+- View the end-to-end architecture diagram (Mermaid): [docs/architecture.md](docs/architecture.md)
 
 Contributing
 - Issues and feature requests are welcome via GitHub Issues
